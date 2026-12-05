@@ -49,6 +49,9 @@
      "name": "South Africa"
     }
    ],
+   "employee": {
+    "@id": "https://tenderready.merithold.com/#reviewer"
+   },
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Offers and prices",
@@ -117,6 +120,33 @@
      }
     ]
    }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://tenderready.merithold.com/#reviewer",
+   "name": "Richard Anderson",
+   "jobTitle": "Reviewing practitioner",
+   "worksFor": {
+    "@id": "https://tenderready.merithold.com/#organisation"
+   },
+   "hasCredential": [
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Advanced Diploma in Mechanical Engineering Technology",
+     "recognizedBy": {
+      "@type": "EducationalOrganization",
+      "name": "Engineering Institute of Technology"
+     }
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "name": "Professional Certificate of Competency in Mechanical Engineering",
+     "recognizedBy": {
+      "@type": "EducationalOrganization",
+      "name": "Engineering Institute of Technology"
+     }
+    }
+   ]
   },
   {
    "@type": "FAQPage",
@@ -676,6 +706,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .signoff .gates li:first-child{border-top:0;padding-top:0}
 .signoff .gates b{display:block;font-family:var(--disp);font-size:1.15rem;color:var(--ink);font-weight:600}
 .signoff .later{margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+.signoff .cred{margin-top:1.2rem;color:var(--ink-2)}
+.signoff .cred p + p{margin-top:.6rem}
+.signoff .cred h4{margin-top:1.2rem;font-size:1rem;color:var(--ink)}
+.signoff .cred ul{margin-top:.5rem;list-style:disc;padding-left:1.2rem;display:grid;gap:.35rem;overflow-wrap:anywhere}
 @media (max-width:860px){
   .strip li{padding:1.1rem .8rem 1.1rem 0}
   .dates::before{height:auto;width:1px}
@@ -1114,6 +1148,17 @@ html:not(.js) .js-only{display:none}
             
             <p>Richard reviews and signs off every document before it leaves.</p>
           </div>
+        </div>
+        <div class="cred">
+          <p>Richard is the practitioner who reviews your documents. He has worked for more than 15 years in marine and power generation diesel engineering in Namibia.</p>
+          <p>He started as a workshop technician doing engine, turbocharger and gearbox overhauls. He then worked as a service engineer, and then as a branch manager running service and workshop operations.</p>
+          <p>He reads each document as someone who knows how a real workshop runs.</p>
+          <h4>Qualifications and training</h4>
+          <ul>
+            <li>Advanced Diploma in Mechanical Engineering Technology, Engineering Institute of Technology, completed 2024</li>
+            <li>Professional Certificate of Competency in Mechanical Engineering, Engineering Institute of Technology, 2022</li>
+            <li>Introduction to ISO 45001:2018 and Implementation, Risk Group, 2020</li>
+          </ul>
         </div>
       </div>
       <div>
