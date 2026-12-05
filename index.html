@@ -483,14 +483,14 @@ section{padding:clamp(3.5rem,8vw,7rem) 0;position:relative}
 .split > .sec-head{position:sticky;top:110px;margin-bottom:0}
 @media (max-width:900px){.split{grid-template-columns:1fr}.split > .sec-head{position:static}}
 .faq{max-width:52rem}
-details{border-top:2px solid var(--ink)}
-details:last-of-type{border-bottom:2px solid var(--ink)}
+details:not(.more){border-top:2px solid var(--ink)}
+details:not(.more):last-of-type{border-bottom:2px solid var(--ink)}
 summary{cursor:pointer;list-style:none;padding:1.15rem 3rem 1.15rem 0;font-family:var(--disp);font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:700;position:relative;line-height:1.2}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:.4rem;top:50%;width:16px;height:16px;margin-top:-8px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat;transition:transform .3s var(--ease)}
 details[open] summary::after{transform:rotate(135deg)}
 details > div{padding:0 0 1.3rem;color:var(--ink-2);max-width:44rem}
-details ul{list-style:disc;padding-left:1.2rem;display:grid;gap:.3rem}
+details:not(.more) ul{list-style:disc;padding-left:1.2rem;display:grid;gap:.3rem}
 .check{background:var(--paper-2)}
 .check-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.3rem,3vw,2.2rem);box-shadow:0 30px 50px -40px rgba(14,31,41,.5);max-width:52rem}
 .prog{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
@@ -576,6 +576,19 @@ footer ul{display:grid;gap:.4rem;margin-top:.6rem}
 .dock .btn{flex:1;min-height:48px;padding:.5rem .8rem;font-size:.95rem;box-shadow:none}
 .dock .btn:not(.btn-main){border-color:rgba(255,255,255,.5);color:#fff}
 @media (max-width:760px){.dock{display:flex}}
+details.more > summary{display:none}
+.sample-doc{float:right;width:clamp(84px,24vw,150px);margin:0 0 .8rem 1.2rem}
+.sample-doc svg{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 18px rgba(14,31,41,.18))}
+@media (max-width:699px){
+  details.more > summary{display:block;min-height:44px;padding:.8rem 2.2rem .8rem 0;margin:.4rem 0;font:600 1rem/1.2 var(--body);color:inherit;text-decoration:underline;text-underline-offset:3px;position:relative}
+  details.more > summary::after{content:"";position:absolute;right:.4rem;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform .2s}
+  details.more[open] > summary::after{transform:rotate(135deg)}
+  .doc-stage{display:none}
+  section{padding-top:2.75rem;padding-bottom:2.75rem}
+  footer li a,.sources a,.contact a{display:inline-flex;align-items:center;min-height:44px}
+  main p a,main li a,footer p a,.opt-closed a,.formnote a{padding-block:.8rem}
+  .logo{min-height:44px}
+}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:1100px){.stamp{right:.4rem}}
@@ -701,7 +714,7 @@ section{padding:clamp(4rem,8vw,7.5rem) 0}
 .plain :focus-visible{outline-color:var(--signal)}
 .panel{border-radius:10px;padding:2.2rem 2rem}
 .person .init{background:var(--ink);font-weight:600}
-details,details:last-of-type{border-color:var(--line);border-width:1px}
+details:not(.more),details:not(.more):last-of-type{border-color:var(--line);border-width:1px}
 summary{font-weight:600;padding:1.3rem 3rem 1.3rem 0}
 .check{background:var(--paper-2)}
 .check-card,.form-card{border-radius:10px}
@@ -993,6 +1006,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
 <section id="offers" aria-labelledby="offers-title">
   <div class="wrap">
     <div class="sec-head rv">
+      <div class="sample-doc" aria-hidden="true"><svg viewBox="0 0 160 200" width="160" height="200" focusable="false"><rect x="4" y="4" width="152" height="192" rx="4" stroke-width="2" style="fill:var(--card);stroke:var(--line)"/><rect x="16" y="16" width="128" height="34" fill="none" stroke-width="1.5" style="stroke:var(--field)"/><path d="M16 27.5h128M16 39h128M64 16v34" stroke-width="1" style="stroke:var(--field)"/><path d="M22 22h34M22 33.5h28M22 45h30M70 22h50M70 33.5h40M70 45h56" stroke-width="3" stroke-linecap="round" style="stroke:var(--line)"/><g style="fill:var(--signal)"><rect x="16" y="64" width="9" height="9" rx="1"/><rect x="16" y="112" width="9" height="9" rx="1"/><rect x="16" y="160" width="9" height="9" rx="1"/></g><path d="M32 68.5h70M32 116.5h82M32 164.5h60" stroke-width="4.5" stroke-linecap="round" style="stroke:var(--ink)"/><path d="M16 84h128M16 94h120M16 104h96M16 132h128M16 142h112M16 152h70M16 180h128" stroke-width="3" stroke-linecap="round" style="stroke:var(--line)"/></svg></div>
       <p class="eyebrow">Offers and prices</p>
       <h2 id="offers-title">Pick what the tender is asking for.</h2>
       <p>All prices are in South African rand (R). We are not registered for VAT, so no VAT is charged. You pay by bank transfer (EFT) against our invoice. Namibian clients are quoted and invoiced in Namibia dollars, and South African clients in rand, at the same figure.</p>
@@ -1009,10 +1023,12 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <a class="btn btn-main" href="#quote-form" data-offer="Supplier readiness pack" aria-label="Quote me for this: Supplier readiness pack">Quote me for this <span class="arr" aria-hidden="true">→</span></a>
         </div>
         <div>
+        <details class="more" open><summary>Show what's included<span class="vh"> in the supplier readiness pack</span></summary>
         <ul class="get" aria-label="You get">
           <li>Quality policy</li><li>Health and safety policy statement</li><li>Capability statement</li><li>Vendor registration checklist</li><li>Readiness score</li>
         </ul>
         <p class="suits"><strong>Suits:</strong> firms facing a vendor form or tender that asks for basic company and quality documents now.<span class="ex"><strong>Example scenario (not a client):</strong> A 12-person fabrication shop needs a quality policy and capability statement for a vendor form.</span></p>
+        </details>
         </div>
       </article>
 
@@ -1022,10 +1038,12 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <p class="price">R25,000</p>
         <p class="also">Pilot price for the first two clients: R15,000</p>
         <p class="meta"><span>15 working days</span><span>50% on order, 50% on delivery</span></p>
+        <details class="more" open><summary>Show what's included<span class="vh"> in the ISO 9001:2026 document system</span></summary>
         <ul class="get" aria-label="You get">
           <li>Quality manual</li><li>Procedures and forms tailored to your firm</li><li>Process map and clause cross-reference</li><li>Internal audit checklist</li><li>Management review template</li><li>Two review calls</li>
         </ul>
         <p class="suits"><strong>Suits:</strong> firms of 5 to 100 staff with no quality system yet that want to work towards ISO 9001.<span class="ex"><strong>Example scenario (not a client):</strong> A 30-person marine repair workshop uses job cards but has no written procedures, and wants a full set of quality documents.</span></p>
+        </details>
         <div class="push"></div>
         <a class="btn btn-dark" href="#quote-form" data-offer="ISO 9001:2026 document system" aria-label="Quote me for this: ISO 9001:2026 document system">Quote me for this <span class="arr" aria-hidden="true">→</span></a>
       </article>
@@ -1037,10 +1055,12 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <p class="price">R25,000</p>
         <p class="also">Pilot price for the first two clients: R15,000<br>Added to our ISO 9001:2026 document system as one system: R12,500 extra (R37,500 for both)</p>
         <p class="meta"><span>15 working days</span><span>25 working days in total with ISO 9001</span><span>50% on order, 50% on delivery</span></p>
+        <details class="more" open><summary>Show what's included<span class="vh"> in the ISO 45001 health and safety document system</span></summary>
         <ul class="get" aria-label="You get">
           <li>OH&amp;S policy</li><li>Hazard and risk method and blank register</li><li>Legal and other requirements register structure</li><li>Consultation, incidents and emergency plan</li><li>Contractor control and objectives</li>
         </ul>
         <p class="suits"><strong>Suits:</strong> firms whose buyers or tenders ask for a health and safety management system, or that want quality and safety in one system. Can be combined with ISO 9001 as one system.<span class="ex"><strong>Example scenario (not a client):</strong> A 20-person mining services workshop wants its quality and health and safety documents set up as one system.</span></p>
+        </details>
         <div class="push"></div>
         <a class="btn btn-dark" href="#quote-form" data-offer="ISO 45001 health and safety document system" aria-label="Quote me for this: ISO 45001 health and safety document system">Quote me for this <span class="arr" aria-hidden="true">→</span></a>
       </article>
@@ -1055,10 +1075,12 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
           <div><span>More than 40 documents</span><b>R8,000</b></div>
         </div>
         <p class="meta"><span>2 working days</span><span>In full on order</span></p>
+        <details class="more" open><summary>Show what's included<span class="vh"> in the ISO 9001:2026 gap report</span></summary>
         <ul class="get" aria-label="You get">
           <li>Clause-by-clause gap list and marked-up updates for your existing 2015 system</li>
         </ul>
         <p class="suits"><strong>Suits:</strong> firms with an ISO 9001:2015 system that are moving to the 2026 edition.<span class="ex"><strong>Example scenario (not a client):</strong> A 40-person engineering firm has an ISO 9001:2015 system and wants to see what to update for the 2026 edition.</span></p>
+        </details>
         <div class="push"></div>
         <a class="btn btn-dark" data-gap="closed" href="#quote-form" data-offer="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" aria-label="Tell me when it opens: ISO 9001:2026 gap report">Tell me when it opens <span class="arr" aria-hidden="true">→</span></a>
       </article>
@@ -1069,10 +1091,12 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <p class="price">R3,500 <small>a month</small></p>
         <p class="also">ISO 9001 and ISO 45001 together: R4,500 a month</p>
         <p class="meta"><span>Monthly</span><span>Monthly in advance, six-month minimum</span></p>
+        <details class="more" open><summary>Show what's included<span class="vh"> in the keep-it-current plan</span></summary>
         <ul class="get" aria-label="You get">
           <li>Monthly document updates</li><li>Audit schedule and checklists</li><li>Management review pack</li><li>Reminder calendar</li>
         </ul>
         <p class="suits"><strong>Suits:</strong> firms with a document system that want it kept up to date without a full-time quality person.<span class="ex"><strong>Example scenario (not a client):</strong> An 8-person electrical contractor has a document system and wants monthly updates and reminders for audits and reviews.</span></p>
+        </details>
         <div class="push"></div>
         <a class="btn btn-dark" href="#quote-form" data-offer="Keep-it-current plan" aria-label="Quote me for this: Keep-it-current plan">Quote me for this <span class="arr" aria-hidden="true">→</span></a>
       </article>
@@ -1086,8 +1110,10 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
       <div>
         <h2 id="soon-title">Coming soon: ISO 14001 environmental documents</h2>
         <p><strong>Not available yet.</strong> We are not taking orders or quoting for ISO 14001 work, and there is no price or start date.</p>
+        <details class="more" open><summary>More about our ISO 14001 plans</summary>
         <p>We plan to add ISO 14001 environmental management readiness, built the same way as our quality and health and safety work: drafted with AI tools, checked, then reviewed and signed off by a practitioner. It is meant to sit with ISO 9001 and ISO 45001 as one system, so shared documents such as document control, internal audit and management review are not written twice.</p>
         <p>If your buyers or tenders already ask for ISO 14001, our other offers can still help with quality and health and safety now. We cannot quote for ISO 14001 work yet.</p>
+        </details>
       </div>
     </div>
   </div>
@@ -1113,6 +1139,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
       </ol>
       <aside class="days rv" aria-labelledby="days-title">
         <h3 id="days-title">Delivery times</h3>
+        <details class="more" open><summary>Show all delivery times</summary>
         <ul class="bars">
         <li class="bar" style="--w:8%"><div class="lab"><span>ISO 9001:2026 gap report<span data-gap="closed"> (not yet open for orders)</span></span><b>2 working days</b></div><div class="track"><div class="fill"></div></div></li>
         <li class="bar" style="--w:12%"><div class="lab"><span>Supplier readiness pack</span><b>3 working days</b></div><div class="track"><div class="fill"></div></div></li>
@@ -1121,6 +1148,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <li class="bar" style="--w:100%"><div class="lab"><span>ISO 45001 and ISO 9001 as one system</span><b>25 working days</b></div><div class="track"><div class="fill"></div></div></li>
         <li class="bar" style="--w:0%"><div class="lab"><span>Keep-it-current plan</span><b>Monthly</b></div></li>
         </ul>
+        </details>
         
         <p class="small">Your quote sets out when the working days start.</p>
       </aside>
@@ -1146,6 +1174,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
     <p class="rv" style="margin-bottom:2.2rem;color:var(--ink-2)">Ask your certification body when your switch will be audited. It may fit into an audit you already have booked, or need a visit of its own.</p>
     <h3 class="rv" style="margin-bottom:1.2rem">Main changes, in plain words</h3>
     
+    <details class="more" open><summary>Show the six changes</summary>
     <ul class="changes">
       <li class="rv"><strong>Climate change.</strong> If you already added climate change to your review of the firm's situation in 2024, you will find little extra to do here.</li>
       <li class="rv" style="--d:.06s"><strong>Quality culture and honest behaviour.</strong> The owner and managers set the tone. They should encourage doing the job right and reporting problems honestly, and staff should know this is expected.</li>
@@ -1154,6 +1183,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
       <li class="rv" style="--d:.06s"><strong>Improvement.</strong> The improvement rules that used to be split across two clauses now sit together in one.</li>
       <li class="rv" style="--d:.12s"><strong>What stays the same.</strong> The basics do not move: map your processes, plan the work, check it and fix what goes wrong, with an eye on risk.</li>
     </ul>
+    </details>
     <div class="after rv">
       <p><a href="#offer-gap-report"><span data-gap="closed">See the ISO 9001:2026 gap report (not yet open for orders)</span></a>: a clause-by-clause gap list for your existing 2015 system.</p>
       <a class="btn btn-dark" data-gap="closed" href="#quote-form" data-offer="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" aria-label="Tell me when it opens: ISO 9001:2026 gap report">Tell me when it opens <span class="arr" aria-hidden="true">→</span></a>
@@ -1197,6 +1227,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         </div>
         <div class="cred">
           <p>Richard is the practitioner who reviews your documents. He has worked for more than 15 years in marine and power generation diesel engineering in Namibia.</p>
+          <details class="more" open><summary>Show his experience and qualifications</summary>
           <p>He started as a workshop technician doing engine, turbocharger and gearbox overhauls. He then worked as a service engineer, and then as a branch manager running service and workshop operations.</p>
           <p>He reads each document as someone who knows how a real workshop runs.</p>
           <h4>Qualifications and training</h4>
@@ -1207,6 +1238,7 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
             <li>Introduction to ISO 45001:2018 and Implementation, Risk Group, 2020</li>
             <li>OSH Legal Compliance, Business Risk Solutions, 2025</li>
           </ul>
+          </details>
         </div>
       </div>
       <div>
@@ -1472,12 +1504,26 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
   mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.focus();}});
+  var mqM=window.matchMedia?window.matchMedia('(max-width:699px)'):null;
+  function setMore(){$$('details.more').forEach(function(x){x.open=!(mqM&&mqM.matches);});}
+  setMore(); if(mqM&&mqM.addEventListener)mqM.addEventListener('change',setMore);
+  function show(el){el.style.transition='none';el.classList.add('in');}
+  $$('details.more').forEach(function(x){x.addEventListener('toggle',function(){if(x.open)$$('.rv,.bar',x).forEach(show);});});
+  function revealTo(id){
+    var t=id&&d.getElementById(id); if(!t)return;
+    var p=t.closest&&t.closest('details.more'); if(p&&!p.open)p.open=true;
+    var lim=t.getBoundingClientRect().top+window.scrollY+window.innerHeight;
+    $$('.rv:not(.in),.bar:not(.in)').forEach(function(el){if(el.getBoundingClientRect().top+window.scrollY<lim)show(el);});
+  }
+  d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1)revealTo(decodeURIComponent(a.getAttribute('href').slice(1)));});
+  window.addEventListener('hashchange',function(){revealTo(decodeURIComponent(location.hash.slice(1)));});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     $$('.rv,.bar').forEach(function(el){io.observe(el);});
     var links=$$('#nav a[href^="#"]:not(.btn)'), spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
     links.forEach(function(a){var t=$(a.getAttribute('href'));if(t)spy.observe(t);});
   } else { $$('.rv,.bar').forEach(function(el){el.classList.add('in');}); }
+  if(location.hash.length>1)revealTo(decodeURIComponent(location.hash.slice(1)));
   var GAP_OPEN=d.body.getAttribute('data-gap-report')==='open';
   $$('[data-gap="'+(GAP_OPEN?'closed':'open')+'"]').forEach(function(el){el.parentNode.removeChild(el);});
   var waitTxt=[['#q-send-t','Tell me when it opens'],['#r-firm-hint','So we know which firm is asking.'],['#r-email-hint','We write to you at this address.'],['#r-phone-hint','Only if you would like a call back.']].map(function(x){var el=$(x[0]);return {el:el,on:x[1],off:el?el.textContent:''};});
