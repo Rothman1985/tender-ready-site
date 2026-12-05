@@ -496,7 +496,12 @@ details ul{list-style:disc;padding-left:1.2rem;display:grid;gap:.3rem}
 .prog{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
 .prog .track{flex:1;height:8px;background:var(--paper-2);border-radius:99px;overflow:hidden}
 .prog .fill{height:100%;background:var(--signal);border-radius:99px;width:0;transition:width .4s var(--ease)}
-.q-text{font-family:var(--disp);font-weight:700;font-size:clamp(1.4rem,3.2vw,2.1rem);line-height:1.15;min-height:3.5em;text-wrap:balance}
+.q-text{font-family:var(--disp);font-weight:700;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.15;min-height:2.3em;text-wrap:balance}
+.q-test{color:var(--ink-2);min-height:4.8em;margin-top:.6rem}
+.q-test b{color:var(--ink)}
+.check-rules ul{list-style:none;padding:0;margin:.4rem 0 .8rem;display:grid;gap:.3rem}
+.check-rules p{margin:.4rem 0}
+.result .subs{list-style:none;padding:0;display:grid;gap:.2rem;color:var(--ink)}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
 .choice{font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;gap:.3rem;background:var(--paper);border:2px solid var(--field);border-radius:12px;padding:1rem;cursor:pointer;min-height:92px;transition:transform .15s var(--ease),border-color .15s,background .15s;color:var(--ink)}
 .choice:hover{border-color:var(--ink);transform:translateY(-2px)}
@@ -512,7 +517,7 @@ details ul{list-style:disc;padding-left:1.2rem;display:grid;gap:.3rem}
 .result .gap{color:var(--gap)}
 .result .total{font-family:var(--disp);font-size:clamp(2.4rem,6vw,4rem);line-height:1;margin:0 0 .4rem}
 .result p{margin-top:.6rem}
-@media (max-width:560px){.choices{grid-template-columns:1fr}.choice{min-height:0;flex-direction:row;align-items:center;gap:1rem}.q-text{min-height:4.6em}}
+@media (max-width:560px){.choices{grid-template-columns:1fr}.choice{min-height:0;flex-direction:row;align-items:center;gap:1rem}.q-text{min-height:2.6em}}
 .formsec{background:var(--night);color:var(--on-night)}
 .formsec .eyebrow{color:var(--signal)}
 .form-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4rem);align-items:start}
@@ -1282,21 +1287,33 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
     <div class="sec-head rv">
       <p class="eyebrow">Free readiness self-check</p>
       <h2 id="check-title">Where does your firm stand?</h2>
-      <p>28 short questions. Nothing leaves your browser.</p>
+      <p>28 areas to score. Nothing leaves your browser.</p>
     </div>
     <div>
     
-    <div class="note rv" style="max-width:52rem"><strong>This is an indicator, not an audit result or a prediction.</strong> It shows where your firm stands and what to fix first. It does not say whether you will be certified or pass a buyer's check. It runs only in your browser and sends nothing.</div>
-    <p class="rv" style="max-width:52rem;margin-bottom:1.5rem"><strong>The score bands are provisional</strong> and may change after review. Score each area: <strong>0</strong> not in place, <strong>1</strong> partly in place, <strong>2</strong> in place, written down, followed on every job, and you can show a record today.</p>
+    <div class="note rv" style="max-width:52rem"><strong>This is an indicator, not an audit result or a prediction.</strong> It shows where your firm stands and what to fix first. It does not say whether you will be certified or pass a buyer's check. It is for your own use, not a document for buyers. It runs only in your browser and sends nothing.</div>
+    <div class="rv check-rules" style="max-width:52rem;margin-bottom:1.5rem">
+      <p>Score each area 0, 1 or 2:</p>
+      <ul>
+        <li><strong>0</strong> Not in place. Nothing written and nothing done.</li>
+        <li><strong>1</strong> Partly in place. Done sometimes, or done but not written down, or written but not followed.</li>
+        <li><strong>2</strong> In place. Written down, followed on every job, and you can show a record.</li>
+      </ul>
+      <p>Only score 2 if you can put your hand on the evidence today.</p>
+      <p><strong>The score bands are provisional.</strong> They simply cut the 56 points into three near-equal parts: 0 to 18, 19 to 37 and 38 to 56. They do not rest on any study or on audit results. Every area counts the same. If any area scores 0, read the band below the one your total falls in.</p>
+    </div>
     <noscript><p class="note">The self-check needs JavaScript. You can still <a href="#quote">request a quote</a>.</p></noscript>
     <div class="check-card rv" id="check-card" hidden>
       <div id="check-run">
         <div class="prog"><span class="mono" id="q-count">Area 1 of 28</span><div class="track"><div class="fill" id="q-fill"></div></div></div>
-        <p class="q-text" id="q-text" aria-live="polite"></p>
-        <div class="choices" role="group" aria-labelledby="q-text">
-          <button type="button" class="choice" data-v="0"><b>0</b><span>Not in place</span></button>
-          <button type="button" class="choice" data-v="1"><b>1</b><span>Partly in place</span></button>
-          <button type="button" class="choice" data-v="2"><b>2</b><span>In place, written down, with a record</span></button>
+        <div aria-live="polite">
+          <p class="q-text" id="q-text"></p>
+          <p class="q-test" id="q-test"></p>
+        </div>
+        <div class="choices" role="group" aria-labelledby="q-text" aria-describedby="q-test">
+          <button type="button" class="choice" data-v="0"><b>0</b><span>Not in place. Nothing written and nothing done.</span></button>
+          <button type="button" class="choice" data-v="1"><b>1</b><span>Partly in place. Done sometimes, or done but not written down, or written but not followed.</span></button>
+          <button type="button" class="choice" data-v="2"><b>2</b><span>In place. Written down, followed on every job, and you can show a record.</span></button>
         </div>
         <div class="check-nav">
           <button type="button" class="linkbtn" id="q-back" disabled>Back</button>
@@ -1391,50 +1408,6 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
 </section>
 
 
-<section id="questionnaire" class="q2" aria-labelledby="q-title">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <p class="eyebrow">After you order</p>
-      <h2 id="q-title">What the questionnaire asks</h2>
-      <p>Once you have accepted a quote, this is how you tell us how your firm works.</p>
-    </div>
-    <details class="qd rv">
-    <summary>See what the questionnaire asks</summary>
-    <div class="form-card">
-      <div class="formnote"><strong>For information only.</strong> These fields show what we will ask. Nothing is sent or uploaded from this page. We send you the questionnaire after you accept a quote.</div>
-      
-      <p class="privacy">Privacy: we use your details only to answer your request and prepare your documents. Your information may be processed with AI tools as part of drafting, and a practitioner reviews the work. We do not sell your details or pass them to other firms, apart from the service providers we use to do the work. Your details are held by Richard Anderson, trading as Tender Ready.</p>
-      <form class="not-connected" novalidate>
-        <fieldset>
-          <legend>About your firm</legend>
-          <div class="field">
-            <label for="q-firm">Firm name</label>
-            <input type="text" id="q-firm" name="firm" autocomplete="organization">
-          </div>
-          <div class="field">
-            <label for="q-staff">Number of staff</label>
-            <input type="number" id="q-staff" name="staff" min="1" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="q-work">What work does your firm do?</label>
-            <span class="hint" id="q-work-hint">For example repairs, overhauls, fabrication to drawings, site work.</span>
-            <textarea id="q-work" name="work" aria-describedby="q-work-hint"></textarea>
-          </div>
-          <div class="field">
-            <label for="q-docs">Which of these do you use now?</label>
-            <span class="hint" id="q-docs-hint">For example job cards, work orders, calibration records, non-conformance records, subcontractor list.</span>
-            <textarea id="q-docs" name="docs" aria-describedby="q-docs-hint"></textarea>
-          </div>
-          <div class="field">
-            <p><strong>Your existing documents.</strong> Word, PDF or photos. We tell you how to send them after you accept a quote.</p>
-          </div>
-        </fieldset>
-        <p class="form-msg" aria-live="polite"></p>
-      </form>
-    </div>
-    </details>
-  </div>
-</section>
 
 
 <section id="contact" class="contact" aria-labelledby="contact-title" style="border-top:1px solid var(--line)">
@@ -1467,7 +1440,6 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
         <li><a href="#coming-soon">Coming soon: ISO 14001</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#changes-2026">What changes in ISO 9001:2026</a></li>
-        <li><a href="#questionnaire">What the questionnaire asks</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -1634,58 +1606,66 @@ body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [d
     build();
   })();
   var areas=[
-    "The firm's situation and stakeholders are written down",
-    "Scope of work is written down",
-    "Signed quality policy that staff understand",
-    "Roles and responsibilities on an organisation chart",
-    "Risks and opportunities listed, with actions",
-    "Measurable quality objectives with owners",
-    "Changes to how you work are agreed and written down before they start",
-    "Workshop equipment on a maintenance plan",
-    "Calibration of every measuring tool",
-    "Competence and training recorded",
-    "Staff awareness of policy, objectives and honest reporting",
-    "Document control: numbers, versions, old copies removed",
-    "Records filed and quick to find",
-    "Each order checked against the quote before work starts",
-    "Suppliers and subcontractors approved and checked",
-    "Every job runs on a job card or work order",
-    "Customer property tagged and kept safe",
-    "Final inspection and release recorded",
-    "Non-conformance handling: faulty work tagged and recorded",
-    "Customer complaints and comments logged and acted on",
-    "Performance figures tracked (on-time delivery, rework, complaints)",
-    "Internal audit plan, with at least one audit done",
-    "Management review held and recorded",
-    "Corrective action: causes found, fixed and checked",
-    "Improvement ideas logged and acted on",
-    "Signed health and safety policy statement",
-    "Up-to-date, true capability statement",
-    "Company documents for vendor registration filed together"
+    ["The firm's situation and the people with a stake in its work","The issues that affect the business, and who has a stake in its work and what they need, are written down and reviewed. This includes whether climate change matters to the firm."],
+    ["Scope of work","It is written down what work, sites and services the quality system covers, with a reason for anything left out."],
+    ["Quality policy","Signed policy on the wall, and staff can say what it means."],
+    ["Roles and responsibilities","An organisation chart shows who does what, and who holds each quality job."],
+    ["Risks and opportunities","Business risks and opportunities are listed separately, with actions, owners and a check that the actions worked."],
+    ["Quality objectives","Measurable objectives for the year, each with an owner, a date and monthly tracking (or another interval you have set and can show)."],
+    ["Planned changes","Changes that affect how work is done or controlled (for example a new service, a new site, a new system) are planned before they happen."],
+    ["Workshop equipment maintenance","Machines, lifting gear and IT are on a maintenance plan, with records."],
+    ["Calibration","Every measuring tool is on a register, labelled, and calibrated or checked on time."],
+    ["Competence and training","Each person's skills and training are recorded, and gaps are planned for."],
+    ["Awareness","Pick any fitter on the floor. They can show where their job card needs a sign-off and say what goes wrong for the customer if it is missed. They know to tag and report faulty work at once, without fear of blame. They know this month's workshop targets and where the signed quality policy hangs. A signed briefing record backs this up."],
+    ["Document control","Every procedure and form has a number and version. Old copies are removed from the floor."],
+    ["Records","Job records, test sheets and certificates are filed and can be found quickly."],
+    ["Enquiry and quotation review","Each order is checked against the quote and the customer's requirements before work starts."],
+    ["Supplier and subcontractor evaluation","Suppliers and subcontractors are approved before use, and their work is checked."],
+    ["Job cards","Every job runs on a job card or work order, with sign-off at each step."],
+    ["Customer property","Customer items are tagged on arrival, kept safe, and any damage or loss is reported to the customer."],
+    ["Final inspection and release","Work is inspected before it leaves, and the record shows who released it."],
+    ["Non-conformance handling","Faulty work is tagged and held, and every non-conformance is recorded with the decision taken."],
+    ["Customer feedback","Complaints and comments are logged, answered and acted on."],
+    ["Performance monitoring","Figures such as on-time delivery, rework and complaints are tracked monthly (or at another interval you have set and can show)."],
+    ["Internal audit","A plan of internal audits exists, and at least one has been done and followed up."],
+    ["Management review","The owner reviews quality results at set times, and the decisions are recorded."],
+    ["Corrective action","Repeat problems are traced to their cause, fixed, and checked later."],
+    ["Improvement","Improvement ideas from staff, audits and customers are logged and acted on, and you can show changes made over time."],
+    ["Health and safety policy statement","A signed, dated health and safety policy statement is on the wall and ready to attach to a vendor form."],
+    ["Capability statement","An up-to-date, true capability statement is ready to send."],
+    ["Company documents for vendor registration","The company documents buyers ask you for are current and filed together."]
   ];
-  var card=$('#check-card'), run=$('#check-run'), out=$('#check-result'), qText=$('#q-text'), qCount=$('#q-count'), qFill=$('#q-fill'), back=$('#q-back'), choices=$$('.choice',card);
+  var card=$('#check-card'), run=$('#check-run'), out=$('#check-result'), qText=$('#q-text'), qTest=$('#q-test'), qCount=$('#q-count'), qFill=$('#q-fill'), back=$('#q-back'), choices=$$('.choice',card);
   var ans=[], at=0, busy=false, timer=null; card.hidden=false;
   function settle(){clearTimeout(timer);busy=false;}
   function draw(){
     run.hidden=false; out.innerHTML='';
-    qText.textContent=areas[at]; qCount.textContent='Area '+(at+1)+' of '+areas.length;
+    qText.textContent=(at+1)+'. '+areas[at][0]; qTest.innerHTML='<b>What 2 looks like:</b> '+esc(areas[at][1]); qCount.textContent='Area '+(at+1)+' of '+areas.length;
     qFill.style.width=(at/areas.length*100)+'%'; back.disabled=at===0;
     choices.forEach(function(c){c.setAttribute('aria-pressed',String(ans[at]===+c.getAttribute('data-v')));});
   }
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function result(){
-    var total=0,zero=[],part=[];
+    var total=0,sub1=0,sub2=0,zero=[],part=[];
     for(var k=0;k<areas.length;k++){if(ans[k]!==0&&ans[k]!==1&&ans[k]!==2){at=k;draw();return;}}
-    for(var i=0;i<areas.length;i++){total+=ans[i]; if(ans[i]===0)zero.push(areas[i]); else if(ans[i]===1)part.push(areas[i]);}
-    var band;
-    if(total<=18)band='Early stage. Most basics are still to set up.';
-    else if(total<=37)band='Building. Some basics are working. Close the gaps marked 0 first.';
-    else band='Most basics are in place. Keep records going and fill the remaining gaps.';
-    var r='<div class="result"><p class="mono">Your result</p><p class="total">Total: '+total+' out of 56</p><p><strong>'+band+'</strong> <span class="small">(bands are provisional)</span></p><h3>Your gaps</h3>';
+    for(var i=0;i<areas.length;i++){
+      total+=ans[i]; if(i<25)sub1+=ans[i]; else sub2+=ans[i];
+      var lab='Area '+(i+1)+'. '+areas[i][0];
+      if(ans[i]===0)zero.push(lab); else if(ans[i]===1)part.push(lab);
+    }
+    var bands=[['Early stage','Early stage. Most basics are still to set up.'],['Building','Building. Some basics are working. Close the gaps marked 0 first.'],['Most basics are in place','Most basics are in place. Keep records going and fill the remaining gaps.']];
+    var byTotal=total<=18?0:(total<=37?1:2), b=(zero.length&&byTotal>0)?byTotal-1:byTotal;
+    var r='<div class="result"><p class="mono">Your result</p><p class="total">Total: '+total+' out of 56</p>';
+    r+='<ul class="subs"><li>Areas 1 to 25 (quality system): <strong>'+sub1+' out of 50</strong></li><li>Areas 26 to 28 (vendor documents): <strong>'+sub2+' out of 6</strong></li><li>Number of areas scored 0: <strong>'+zero.length+'</strong></li></ul>';
+    r+='<p><strong>'+bands[b][1]+'</strong> <span class="small">(bands are provisional)</span></p>';
+    if(b!==byTotal)r+='<p>Your total falls in the band "'+bands[byTotal][0]+'". '+(zero.length===1?'One area':zero.length+' areas')+' scored 0, so read the band below: "'+bands[b][0]+'".</p>';
+    else if(zero.length)r+='<p>'+(zero.length===1?'One area':zero.length+' areas')+' scored 0. Your total is already in the lowest band, so it stays there.</p>';
+    r+='<p class="small">If any area scores 0, read the band below the one your total falls in. The bands simply cut the 56 points into three near-equal parts (0 to 18, 19 to 37, 38 to 56). They do not rest on any study or on audit results. Every area counts the same.</p>';
+    r+='<p class="small">Read the two sub-totals as well as the total. Areas 26 to 28 are about paperwork for vendor forms. A full score there says nothing about the quality system in areas 1 to 25.</p><h3>Your gaps</h3>';
     if(zero.length){r+='<p class="gap"><strong>Gaps to fix first (scored 0):</strong></p><ul>';zero.forEach(function(z){r+='<li>'+esc(z)+'</li>';});r+='</ul>';}
     if(part.length){r+='<p><strong>Partly in place (scored 1):</strong></p><ul>';part.forEach(function(z){r+='<li>'+esc(z)+'</li>';});r+='</ul>';}
     if(!zero.length&&!part.length){r+='<p>You scored every area 2. Check that you can show a record for each one today.</p>';}
-    r+='<p class="small">This is an indicator, not an audit result or a prediction. A high total does not mean the firm is ready for an audit. Only a certification body decides on certification. Nothing you entered has been sent anywhere.</p>';
+    r+='<p class="small">Whatever the total, every area scored 0 is a gap to fix first. This is an indicator, not an audit result or a prediction. A high total does not mean the firm is ready for an audit. Only a certification body decides on certification. It is for your own use, not a document for buyers. Nothing you entered has been sent anywhere.</p>';
     r+='<p class="check-nav"><a class="btn btn-main" href="#quote">Request a quote <span class="arr" aria-hidden="true">→</span></a> <button type="button" class="linkbtn" id="q-again">Clear and start again</button> <button type="button" class="linkbtn" id="q-review">Back to the last area</button></p></div>';
     run.hidden=true; qFill.style.width='100%'; out.innerHTML=r;
     $('#q-again').addEventListener('click',clear);
