@@ -189,7 +189,7 @@
      "name": "What if the documents are not right?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "You tell us and we change them. Two rounds of changes are included with the supplier readiness pack. Two rounds are included with a document system, and that is two rounds in all when ISO 9001 and ISO 45001 are done as one system. One round is included with the gap report. Send each round within 10 working days of delivery. Further changes are quoted separately. Your quote sets this out."
+      "text": "You tell us and we change them. Two rounds of changes are included with the supplier readiness pack. Two rounds are included with a document system, and that is two rounds in all when ISO 9001 and ISO 45001 are done as one system. One round is included with the gap report, which is not yet open for orders. Send each round within 10 working days of delivery. Further changes are quoted separately. Your quote sets this out."
      }
     },
     {
@@ -817,6 +817,13 @@ html:not(.js) .js-only{display:none}
 .start-list b{font-family:var(--disp);font-size:1.1rem;white-space:nowrap;font-variant-numeric:lining-nums}
 .start-list b i{font-style:normal;font-family:inherit;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink);margin-right:.3rem}
 .start .small{margin-top:.5rem}
+body[data-gap-report="closed"] [data-gap="open"],body[data-gap-report="open"] [data-gap="closed"]{display:none!important}
+.nyo{display:block;font-size:.78rem;font-weight:600;color:var(--signal-ink);margin-top:.1rem}
+.offer .nyo-box{margin:.2rem 0 .9rem;padding:.7rem .9rem;border:1px solid var(--line);border-left:2px solid var(--signal);border-radius:6px;font-size:.92rem;color:var(--ink-2)}
+.opt-closed{margin:0 0 .7rem;padding:1rem 1.1rem;border:1.5px dashed var(--field);border-radius:10px;background:var(--paper)}
+.opt-closed b{display:block;font-family:var(--disp);font-size:1.15rem;font-weight:600;line-height:1.25}
+.opt-closed i{display:block;font-style:normal;font-size:.92rem;color:var(--ink-2);margin:.2rem 0 .5rem}
+.opt-closed a{font-weight:600}
 @media (max-width:560px){.start-list{grid-template-columns:1fr}}
 .plan-q .field{margin:0}
 .plan-q .field label{display:block;font-family:var(--disp);font-weight:600;font-size:1.25rem;margin-bottom:.3rem}
@@ -832,7 +839,8 @@ html:not(.js) .js-only{display:none}
 .form-msg.ok{color:var(--ink)}
 </style>
 </head>
-<body>
+
+<body data-gap-report="closed">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="hdr">
   <div class="wrap">
@@ -871,7 +879,7 @@ html:not(.js) .js-only{display:none}
           <li><a href="#o-pack" data-need="pack"><span>Company and quality documents</span><b>R4,000</b></a></li>
           <li><a href="#o-9001" data-need="q"><span>An ISO 9001 system</span><b>R25,000</b></a></li>
           <li><a href="#o-45001" data-need="s"><span>An ISO 45001 system</span><b>R25,000</b></a></li>
-          <li><a href="#offer-gap-report" data-need="gap"><span>An update to the 2026 edition</span><b><i>from</i> R5,000</b></a></li>
+          <li data-gap="closed"><a href="#offer-gap-report"><span>An update to the 2026 edition<span class="nyo">Not yet open for orders</span></span><b><i>from</i> R5,000</b></a></li>
         </ul>
         <p class="small">Prices exclude VAT, if applicable. Pick more than one in the plan builder.</p>
       </div>
@@ -931,7 +939,7 @@ html:not(.js) .js-only{display:none}
           <label class="opt"><input type="checkbox" name="need" value="pack"><span><b>Company and quality documents</b><i>A vendor form asks for a quality policy, a health and safety policy statement or a capability statement.</i></span></label>
           <label class="opt"><input type="checkbox" name="need" value="q"><span><b>A quality management system</b><i>The tender asks for ISO 9001, and you have no written system yet.</i></span></label>
           <label class="opt"><input type="checkbox" name="need" value="s"><span><b>A health and safety management system</b><i>The buyer asks for ISO 45001.</i></span></label>
-          <label class="opt"><input type="checkbox" name="need" value="gap"><span><b>An update to the 2026 edition</b><i>You already have an ISO 9001:2015 system.</i></span></label>
+          <div class="opt-closed" data-gap="closed"><b>An update to the 2026 edition</b><i>You already have an ISO 9001:2015 system. The ISO 9001:2026 gap report is not yet open for orders, so it cannot be added to an estimate.</i><a href="#quote-form" data-offer="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" aria-label="Tell me when it opens: ISO 9001:2026 gap report">Tell me when it opens <span class="arr" aria-hidden="true">→</span></a></div>
           <p class="plan-note" id="plan-swap" hidden></p>
         </fieldset>
         <fieldset id="plan-docs" hidden>
@@ -1035,6 +1043,7 @@ html:not(.js) .js-only{display:none}
       <article class="offer wide rv" id="offer-gap-report">
         <p class="when">Already on ISO 9001:2015</p>
         <h3>ISO 9001:2026 gap report</h3>
+        <p class="nyo-box" data-gap="closed"><strong>Not yet open for orders.</strong> The prices and times shown are from our current price list. Only a quote confirms a price, and we are not quoting for the gap report yet. If you would like us to write to you when it opens, use the button below.</p>
         <div class="bands">
           <div><span>Up to 20 documents</span><b>R5,000</b></div>
           <div><span>21 to 40 documents</span><b>R6,500</b></div>
@@ -1044,9 +1053,9 @@ html:not(.js) .js-only{display:none}
         <ul class="get" aria-label="You get">
           <li>Clause-by-clause gap list and marked-up updates for your existing 2015 system</li>
         </ul>
-        <p class="suits"><strong>Suits:</strong> firms anywhere with an ISO 9001:2015 system that are moving to the 2026 edition.<span class="ex"><strong>Example scenario (not a client):</strong> A 40-person engineering firm has an ISO 9001:2015 system and wants to see what to update for the 2026 edition.</span></p>
+        <p class="suits"><strong>Suits:</strong> firms with an ISO 9001:2015 system that are moving to the 2026 edition.<span class="ex"><strong>Example scenario (not a client):</strong> A 40-person engineering firm has an ISO 9001:2015 system and wants to see what to update for the 2026 edition.</span></p>
         <div class="push"></div>
-        <a class="btn btn-dark" href="#quote-form" data-offer="ISO 9001:2026 gap report" aria-label="Quote me for this: ISO 9001:2026 gap report">Quote me for this <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-dark" data-gap="closed" href="#quote-form" data-offer="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" aria-label="Tell me when it opens: ISO 9001:2026 gap report">Tell me when it opens <span class="arr" aria-hidden="true">→</span></a>
       </article>
 
       <article class="offer wide rv" id="o-plan" style="--d:.08s">
@@ -1100,7 +1109,7 @@ html:not(.js) .js-only{display:none}
       <aside class="days rv" aria-labelledby="days-title">
         <h3 id="days-title">Delivery times</h3>
         <ul class="bars">
-        <li class="bar" style="--w:8%"><div class="lab"><span>ISO 9001:2026 gap report</span><b>2 working days</b></div><div class="track"><div class="fill"></div></div></li>
+        <li class="bar" style="--w:8%"><div class="lab"><span>ISO 9001:2026 gap report<span data-gap="closed"> (not yet open for orders)</span></span><b>2 working days</b></div><div class="track"><div class="fill"></div></div></li>
         <li class="bar" style="--w:12%"><div class="lab"><span>Supplier readiness pack</span><b>3 working days</b></div><div class="track"><div class="fill"></div></div></li>
         <li class="bar" style="--w:60%"><div class="lab"><span>ISO 9001:2026 document system</span><b>15 working days</b></div><div class="track"><div class="fill"></div></div></li>
         <li class="bar" style="--w:60%"><div class="lab"><span>ISO 45001 health and safety document system</span><b>15 working days</b></div><div class="track"><div class="fill"></div></div></li>
@@ -1141,8 +1150,8 @@ html:not(.js) .js-only{display:none}
       <li class="rv" style="--d:.12s"><strong>What stays the same.</strong> The basics do not move: map your processes, plan the work, check it and fix what goes wrong, with an eye on risk.</li>
     </ul>
     <div class="after rv">
-      <p><a href="#offer-gap-report">See the ISO 9001:2026 gap report offer</a>: a clause-by-clause gap list for your existing 2015 system.</p>
-      <a class="btn btn-dark" href="#quote-form" data-offer="ISO 9001:2026 gap report" aria-label="Quote me for a gap report: ISO 9001:2026 gap report">Quote me for a gap report <span class="arr" aria-hidden="true">→</span></a>
+      <p><a href="#offer-gap-report"><span data-gap="closed">See the ISO 9001:2026 gap report (not yet open for orders)</span></a>: a clause-by-clause gap list for your existing 2015 system.</p>
+      <a class="btn btn-dark" data-gap="closed" href="#quote-form" data-offer="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" aria-label="Tell me when it opens: ISO 9001:2026 gap report">Tell me when it opens <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="sources">
       <h3 style="font-size:1rem;font-family:var(--body)">Sources</h3>
@@ -1241,7 +1250,7 @@ html:not(.js) .js-only{display:none}
       
       <details>
         <summary>What if the documents are not right?</summary>
-        <div><p>You tell us and we change them. Two rounds of changes are included with the supplier readiness pack. Two rounds are included with a document system, and that is two rounds in all when ISO 9001 and ISO 45001 are done as one system. One round is included with the gap report. Send each round within 10 working days of delivery. Further changes are quoted separately. Your quote sets this out.</p></div>
+        <div><p>You tell us and we change them. Two rounds of changes are included with the supplier readiness pack. Two rounds are included with a document system, and that is two rounds in all when ISO 9001 and ISO 45001 are done as one system. One round is included with the gap report<span data-gap="closed">, which is not yet open for orders</span>. Send each round within 10 working days of delivery. Further changes are quoted separately. Your quote sets this out.</p></div>
       </details>
       <details>
         <summary>Do you do health and safety documents?</summary>
@@ -1326,11 +1335,12 @@ html:not(.js) .js-only{display:none}
               <label class="pick"><input type="radio" name="offer" value="Supplier readiness pack" id="r-offer"><span>Supplier readiness pack</span></label>
               <label class="pick"><input type="radio" name="offer" value="ISO 9001:2026 document system"><span>ISO 9001:2026 document system</span></label>
               <label class="pick"><input type="radio" name="offer" value="Keep-it-current plan"><span>Keep-it-current plan</span></label>
-              <label class="pick"><input type="radio" name="offer" value="ISO 9001:2026 gap report"><span>ISO 9001:2026 gap report</span></label>
+              <label class="pick" data-gap="closed"><input type="radio" name="offer" value="ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)" data-wait="1"><span>ISO 9001:2026 gap report (not yet open for orders: tell me when it opens)</span></label>
               <label class="pick"><input type="radio" name="offer" value="ISO 45001 health and safety document system"><span>ISO 45001 health and safety document system</span></label>
               <label class="pick"><input type="radio" name="offer" value="ISO 9001 and ISO 45001 as one system"><span>ISO 9001 and ISO 45001 as one system</span></label>
               <label class="pick"><input type="radio" name="offer" value="Not sure"><span>Not sure</span></label>
             </div>
+            <p class="plan-note" id="gap-wait-note" data-gap="closed" role="status" hidden>The ISO 9001:2026 gap report is not yet open for orders, so we cannot quote for it. This form does not order anything. Send it and we will write to you when the gap report opens.</p>
           </div>
           <div class="field">
             <label for="r-staff">Number of staff</label>
@@ -1370,7 +1380,7 @@ html:not(.js) .js-only{display:none}
           
           <p class="privacy">Privacy: we use your details only to answer your request and prepare your documents. Your information may be processed with AI tools as part of drafting, and a practitioner reviews the work. We do not sell your details or pass them to other firms, apart from the service providers we use to do the work. Your details are held by Richard Anderson, trading as Tender Ready.</p>
           <div class="form-actions">
-            <button type="submit" class="btn btn-main">Request a quote <span class="arr" aria-hidden="true">→</span></button>
+            <button type="submit" class="btn btn-main"><span id="q-send-t">Request a quote</span> <span class="arr" aria-hidden="true">→</span></button>
             <button type="button" class="linkbtn" id="q-prev" hidden>Back</button>
           </div>
         </fieldset>
@@ -1496,13 +1506,19 @@ html:not(.js) .js-only{display:none}
     var links=$$('#nav a[href^="#"]:not(.btn)'), spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
     links.forEach(function(a){var t=$(a.getAttribute('href'));if(t)spy.observe(t);});
   } else { $$('.rv,.bar').forEach(function(el){el.classList.add('in');}); }
+  var GAP_OPEN=d.body.getAttribute('data-gap-report')==='open';
+  $$('[data-gap="'+(GAP_OPEN?'closed':'open')+'"]').forEach(function(el){el.parentNode.removeChild(el);});
+  var waitTxt=[['#q-send-t','Tell me when it opens'],['#r-firm-hint','So we know which firm is asking.'],['#r-email-hint','We write to you at this address.'],['#r-phone-hint','Only if you would like a call back.']].map(function(x){var el=$(x[0]);return {el:el,on:x[1],off:el?el.textContent:''};});
+  function gapWait(){var c=$('#quote-form input[name=offer]:checked');return !GAP_OPEN&&!!c&&c.hasAttribute('data-wait');}
+  function syncGap(){var on=gapWait(), note=$('#gap-wait-note'); if(note)note.hidden=!on; waitTxt.forEach(function(x){if(x.el)x.el.textContent=on?x.on:x.off;});}
+  $('#quote-form').addEventListener('change',syncGap);
   var offerSel=$('#r-offer');
   $$('[data-offer]').forEach(function(a){a.addEventListener('click',function(){var v=a.getAttribute('data-offer');$$('#quote-form input[name=offer]').forEach(function(r){r.checked=(r.value===v);});showStep(1);});});
   var steps=$$('#quote-form .qstep'), stepper=$('#q-stepper');
   function clearEmailErr(){$('#r-email-err').textContent='';$('#r-email').removeAttribute('aria-invalid');}
   $('#r-email').addEventListener('input',clearEmailErr);
   function showStep(n){
-    clearEmailErr(); $('#quote-form .form-msg').textContent='';
+    clearEmailErr(); $('#quote-form .form-msg').textContent=''; syncGap();
     steps.forEach(function(s){s.hidden=(+s.getAttribute('data-step')!==n);});
     $$('span',stepper).forEach(function(s,i){s.classList.toggle('on',i<n);});
   }
@@ -1515,14 +1531,14 @@ html:not(.js) .js-only{display:none}
     if(f.id==='quote-form'){
       if(steps[1].hidden){showStep(2);$('#r-name').focus();return;}
       var em=$('#r-email'), v=em.value.trim();
-      if(!/^\S+@\S+\.\S+$/.test(v)){$('#r-email-err').textContent='Please enter your email address, so we can send the quote.';em.setAttribute('aria-invalid','true');em.focus();return;}
+      if(!/^\S+@\S+\.\S+$/.test(v)){$('#r-email-err').textContent=gapWait()?'Please enter your email address, so we can write to you.':'Please enter your email address, so we can send the quote.';em.setAttribute('aria-invalid','true');em.focus();return;}
       clearEmailErr();
     }
     if(f.id==='quote-form'){
       var g=function(id){return ($('#'+id).value||'').trim();}, off=($('#quote-form input[name=offer]:checked')||{}).value||'Not chosen';
       var body=['Offer: '+off,'Number of staff: '+g('r-staff'),'What has prompted this: '+g('r-need'),'','Name: '+g('r-name'),'Firm: '+g('r-firm'),'Email: '+g('r-email'),'Phone (optional): '+g('r-phone')].join('\n');
       msg.classList.add('ok'); msg.innerHTML='Your email app should now open with your request filled in. Press send there to send it to us. If nothing opened, email <a href="mailto:tenderready@merithold.com">tenderready@merithold.com</a>.';
-      window.location.href='mailto:tenderready@merithold.com?subject='+encodeURIComponent('Quote request'+(g('r-firm')?': '+g('r-firm'):''))+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:tenderready@merithold.com?subject='+encodeURIComponent((gapWait()?'Tell me when the gap report opens':'Quote request')+(g('r-firm')?': '+g('r-firm'):''))+'&body='+encodeURIComponent(body);
     }
   });});
   (function(){
@@ -1549,7 +1565,7 @@ html:not(.js) .js-only{display:none}
       if(need.q&&need.s)L.push({n:'ISO 9001:2026 and ISO 45001 as one system',p:37500,d:'25 working days in total',w:25,pay:two,o:'ISO 9001 and ISO 45001 as one system'});
       else if(need.q)L.push({n:'ISO 9001:2026 document system',p:25000,d:'15 working days',w:15,pay:two,o:'ISO 9001:2026 document system'});
       else if(need.s)L.push({n:'ISO 45001 health and safety document system',p:25000,d:'15 working days',w:15,pay:two,o:'ISO 45001 health and safety document system'});
-      if(need.gap)L.push({n:'ISO 9001:2026 gap report, '+gapBands[band][0],p:gapBands[band][1],d:'2 working days',w:2,pay:'In full on order',o:'ISO 9001:2026 gap report'});
+      if(need.gap&&GAP_OPEN)L.push({n:'ISO 9001:2026 gap report, '+gapBands[band][0],p:gapBands[band][1],d:'2 working days',w:2,pay:'In full on order',o:'ISO 9001:2026 gap report'});
       var total=0; L.forEach(function(x){total+=x.p;});
       var wt='', dueTxt='', dm=/^(\d{4})-(\d\d)-(\d\d)$/.exec($('#plan-date').value||'');
       if(dm&&L.length&&+dm[1]>=new Date().getFullYear()){
@@ -1590,7 +1606,7 @@ html:not(.js) .js-only{display:none}
       var t=e.target, sw='';
       if(t.name==='need'&&t.checked&&(t.value==='q'||t.value==='gap')){
         var o=$('input[name=need][value='+(t.value==='q'?'gap':'q')+']',form);
-        if(o.checked){o.checked=false; sw=t.value==='q'?'A new quality management system takes the place of the update, so the update was unticked. The update is for firms that already have an ISO 9001:2015 system.':'The update is for firms that already have an ISO 9001:2015 system, so the new quality management system was unticked.';}
+        if(o&&o.checked){o.checked=false; sw=t.value==='q'?'A new quality management system takes the place of the update, so the update was unticked. The update is for firms that already have an ISO 9001:2015 system.':'The update is for firms that already have an ISO 9001:2015 system, so the new quality management system was unticked.';}
       }
       build(sw);
     }); form.addEventListener('submit',function(e){e.preventDefault();});
@@ -1611,7 +1627,7 @@ html:not(.js) .js-only{display:none}
     });
     $('#r-need').addEventListener('input',function(){this.removeAttribute('data-auto');});
     $$('.start-list a').forEach(function(a){a.addEventListener('click',function(e){
-      var i=$('input[name=need][value='+a.getAttribute('data-need')+']',form); if(!i)return;
+      var dn=a.getAttribute('data-need'), i=dn?$('input[name=need][value='+dn+']',form):null; if(!i)return;
       e.preventDefault(); if(!i.checked)i.click();
       box.classList.add('in'); (i.closest('label')||i).scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'}); i.focus({preventScroll:true});
     });});
