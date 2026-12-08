@@ -1,0 +1,14 @@
+# Built by site/tools/build-live.js. Do not edit by hand.
+# Keep the pages.dev copy out of search engines. The real address is https://tenderready.merithold.com/
+https://tender-ready.pages.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+
+https://tenderready.merithold.com/*
+  Strict-Transport-Security: max-age=15552000
